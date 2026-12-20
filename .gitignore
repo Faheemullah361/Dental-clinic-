@@ -1,9 +1,10 @@
 nameem website code/
-nameem-website-code/app/node_modules/
-nameem-website-code/app/.next/
-nameem-website-code/app/dist/
-nameem-website-code/app/coverage/
-nameem-website-code/app/*.tsbuildinfo
+nameem-website-code/
+naeem-website-code/app/node_modules/
+naeem-website-code/app/.next/
+naeem-website-code/app/dist/
+naeem-website-code/app/coverage/
+naeem-website-code/app/*.tsbuildinfo
 .github/modernize/
 *.log
 .env
