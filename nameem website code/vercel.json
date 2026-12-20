@@ -1,5 +1,4 @@
 {
   "installCommand": "npm run install:app",
-  "buildCommand": "npm run build",
-  "outputDirectory": "app/dist"
+  "buildCommand": "npm run build"
 }

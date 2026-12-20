@@ -1,19 +1,20 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { 
+  Facebook,
+  Instagram,
+  Linkedin,
+  Mail,
   Phone, 
-  Mail, 
   MapPin, 
   Calendar, 
   Clock, 
   Star, 
   CheckCircle2,
   ArrowRight,
-  Menu,
-  X,
-  Facebook,
-  Instagram,
-  Twitter,
-  Linkedin,
   Stethoscope,
   Sparkles,
   AlignCenter,
@@ -25,127 +26,17 @@ import {
   Heart,
   DollarSign,
   CalendarClock,
-  ShieldAlert
+  ShieldAlert,
+  MessageCircle
 } from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Toaster } from '@/components/ui/sonner';
-import { toast } from 'sonner';
-import './App.css';
-
-// Navigation Component
-function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About Us', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Testimonials', href: '#testimonials' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
-  return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
-          ? 'py-3 backdrop-blur-xl bg-white/90 shadow-dental'
-          : 'py-5 bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <a 
-            href="#home" 
-            className="flex items-center gap-2 group"
-            style={{ perspective: '500px' }}
-          >
-            <div className="w-10 h-10 bg-dental-blue rounded-xl flex items-center justify-center transform group-hover:rotate-y-12 transition-transform duration-300">
-              <Stethoscope className="w-6 h-6 text-white" />
-            </div>
-            <span className="font-display font-semibold text-xl text-dental-dark">
-              Dr Naeem Dental <span className="text-dental-blue">and Aesthetic Clinic</span>
-            </span>
-          </a>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="relative text-sm font-medium text-gray-600 hover:text-dental-blue transition-colors duration-300 group"
-              >
-                {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-dental-blue transition-all duration-300 group-hover:w-full" />
-              </a>
-            ))}
-          </nav>
-
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <Button 
-              className="bg-dental-blue hover:bg-dental-dark text-white px-6 py-2 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-dental-lg"
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              Book Appointment
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? (
-              <X className="w-6 h-6 text-dental-dark" />
-            ) : (
-              <Menu className="w-6 h-6 text-dental-dark" />
-            )}
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-gray-100 animate-slide-up">
-            <nav className="flex flex-col gap-4 mt-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="text-gray-600 hover:text-dental-blue transition-colors"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  {link.name}
-                </a>
-              ))}
-              <Button 
-                className="bg-dental-blue hover:bg-dental-dark text-white w-full mt-2"
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              >
-                Book Appointment
-              </Button>
-            </nav>
-          </div>
-        )}
-      </div>
-    </header>
-  );
-}
+import AppointmentForm from '@/components/appointment-form';
+import PageShell from '@/components/page-shell';
+import { mapsUrl, whatsappUrl } from '@/lib/seo';
+import { services as servicePages } from '@/lib/services';
 
 // Hero Section
 function HeroSection() {
@@ -175,18 +66,18 @@ function HeroSection() {
           {/* Content */}
           <div className={`space-y-8 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             <div className="space-y-4">
-              <h1 className="font-display text-3xl md:text-5xl lg:text-7xl font-bold text-dental-dark leading-tight">
-                Your Smile{' '}
-                <span className="text-dental-blue relative">
-                  Our Passion
-                  <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" fill="none">
+              <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-dental-dark leading-tight">
+                Best Dentist in Digri
+                <span className="block text-dental-blue relative mt-2">
+                  Your Smile, Our Passion
+                  <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" fill="none" aria-hidden="true">
                     <path d="M2 10C50 2 100 2 150 6C200 10 250 10 298 2" stroke="#4da7ff" strokeWidth="4" strokeLinecap="round" className="animate-pulse"/>
                   </svg>
                 </span>
               </h1>
               <p className="text-sm md:text-lg text-gray-600 max-w-xl leading-relaxed">
-                Experience world-class dental care with cutting-edge technology and compassionate expertise. 
-                Your journey to a perfect smile starts here.
+                Dr Naeem Dental and Aesthetic Clinic, near Civil Hospital, Digri. Teeth whitening,
+                implants, braces, and gentle family dental care for the whole family.
               </p>
             </div>
 
@@ -232,10 +123,13 @@ function HeroSection() {
               
               {/* Main Image */}
               <div className="relative rounded-3xl overflow-hidden shadow-dental-xl h-[450px] md:h-[520px]">
-                <img 
-                  src="/hero-dentist.jpg" 
-                  alt="Professional Dentist" 
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                <Image
+                  src="/hero-dentist.jpg"
+                  alt="Dentist at Dr Naeem Dental and Aesthetic Clinic in Digri, near Civil Hospital"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 32rem, 100vw"
+                  className="object-cover hover:scale-105 transition-transform duration-700"
                 />
               </div>
 
@@ -371,7 +265,7 @@ function ServicesSection() {
               <h3 className="font-display text-xs md:text-lg lg:text-xl font-semibold text-dental-dark mb-2 md:mb-3">
                 {service.title}
               </h3>
-              <p className="hidden md:block text-xs md:text-sm text-gray-600 mb-2 md:mb-4 lg:mb-6 leading-tight md:leading-relaxed">
+              <p className="text-[11px] md:text-sm text-gray-600 mb-2 md:mb-4 lg:mb-6 leading-snug md:leading-relaxed">
                 {service.description}
               </p>
 
@@ -437,9 +331,12 @@ function AboutSection() {
               
               {/* Main Image */}
               <div className="relative rounded-3xl overflow-hidden shadow-dental-xl">
-                <img 
-                  src="/about-clinic.jpg" 
-                  alt="Modern Dental Clinic" 
+                <Image
+                  src="/about-clinic.jpg"
+                  alt="Treatment room at Dr Naeem Dental and Aesthetic Clinic in Digri"
+                  width={864}
+                  height={1184}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   className="w-full h-auto object-cover"
                 />
               </div>
@@ -594,7 +491,7 @@ function CoursesSection() {
                 <h3 className="font-display text-sm md:text-lg font-semibold text-dental-dark">
                   {course.title}
                 </h3>
-                <div className="hidden md:block text-sm text-gray-600">
+                <div className="text-[11px] md:text-sm text-gray-600">
                   {course.organizer}
                 </div>
                 <div className="flex items-center gap-2 text-xs md:text-sm text-dental-blue font-medium">
@@ -638,7 +535,7 @@ function WhyChooseUsSection() {
       number: '01',
       icon: <Award className="w-8 h-8" />,
       title: 'Experienced Dentists',
-      description: 'Our team has over 50 years of combined experience in various dental specialties.',
+      description: 'Dr. Naeem brings clinical training from DHQ Mirpurkhas, Bhitai, Talagang, and LUMHS Jamshoro.',
     },
     {
       number: '02',
@@ -713,7 +610,7 @@ function WhyChooseUsSection() {
               <h3 className="font-display text-xs md:text-lg lg:text-xl font-semibold text-dental-dark mb-1 md:mb-3">
                 {feature.title}
               </h3>
-              <p className="hidden md:block text-xs md:text-sm text-gray-600 leading-tight md:leading-relaxed">
+              <p className="text-[11px] md:text-sm text-gray-600 leading-snug md:leading-relaxed">
                 {feature.description}
               </p>
             </div>
@@ -854,6 +751,7 @@ function TestimonialsSection() {
               <button
                 key={index}
                 onClick={() => setActiveIndex(index)}
+                aria-label={`Show review ${index + 1}`}
                 className={`w-3 h-3 rounded-full transition-all duration-300 ${
                   index === activeIndex 
                     ? 'bg-dental-blue w-8' 
@@ -916,18 +814,21 @@ function ContactSection() {
       icon: <Phone className="w-6 h-6" />,
       label: 'Call Us',
       value: '+92 3123980694',
+      href: 'tel:+923123980694',
       subtext: 'Sat-Sun 10am-5pm',
     },
     {
       icon: <Mail className="w-6 h-6" />,
       label: 'Email Us',
       value: 'info@dentalcare.com',
+      href: 'mailto:info@dentalcare.com',
       subtext: 'We reply within 24 hours',
     },
     {
       icon: <MapPin className="w-6 h-6" />,
       label: 'Visit Us',
       value: 'Dr Naeem Dental and Aesthetic Clinic',
+      href: 'https://maps.app.goo.gl/cCDvCPzFiUAKTzdLA',
       subtext: 'Near Civil Hospital, Digri',
     },
   ];
@@ -965,7 +866,15 @@ function ContactSection() {
                   </div>
                   <div>
                     <div className="text-sm text-gray-500">{info.label}</div>
-                    <div className="font-semibold text-dental-dark text-lg">{info.value}</div>
+                    <a
+                      href={info.href}
+                      className="font-semibold text-dental-dark text-lg hover:text-dental-blue transition-colors"
+                      {...(info.href.startsWith('http')
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
+                    >
+                      {info.value}
+                    </a>
                     <div className="text-sm text-gray-400">{info.subtext}</div>
                   </div>
                 </div>
@@ -1003,9 +912,12 @@ function ContactSection() {
             >
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Full Name</label>
+                  <label htmlFor="appointment-name" className="text-sm font-medium text-gray-700">Full Name</label>
                   <Input 
+                    id="appointment-name"
+                    name="name"
                     type="text"
+                    autoComplete="name"
                     placeholder="John Doe"
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
@@ -1014,9 +926,12 @@ function ContactSection() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Email Address</label>
+                  <label htmlFor="appointment-email" className="text-sm font-medium text-gray-700">Email Address</label>
                   <Input 
+                    id="appointment-email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
                     placeholder="john@example.com"
                     value={formData.email}
                     onChange={(e) => setFormData({...formData, email: e.target.value})}
@@ -1025,9 +940,12 @@ function ContactSection() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Phone Number</label>
+                  <label htmlFor="appointment-phone" className="text-sm font-medium text-gray-700">Phone Number</label>
                   <Input 
+                    id="appointment-phone"
+                    name="phone"
                     type="tel"
+                    autoComplete="tel"
                     placeholder="+92 3123980694"
                     value={formData.phone}
                     onChange={(e) => setFormData({...formData, phone: e.target.value})}
@@ -1036,8 +954,10 @@ function ContactSection() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Preferred Date</label>
+                  <label htmlFor="appointment-date" className="text-sm font-medium text-gray-700">Preferred Date</label>
                   <Input 
+                    id="appointment-date"
+                    name="date"
                     type="date"
                     value={formData.date}
                     onChange={(e) => setFormData({...formData, date: e.target.value})}
@@ -1046,8 +966,10 @@ function ContactSection() {
                   />
                 </div>
                 <div className="space-y-2 md:col-span-2">
-                  <label className="text-sm font-medium text-gray-700">Message</label>
+                  <label htmlFor="appointment-message" className="text-sm font-medium text-gray-700">Message</label>
                   <Textarea 
+                    id="appointment-message"
+                    name="message"
                     placeholder="Tell us about your dental concerns..."
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
@@ -1093,23 +1015,17 @@ function Footer() {
             </p>
             <div className="flex gap-4">
               {[
-                { Icon: Facebook, link: 'https://www.facebook.com/naeem.jarwar.908' },
-                { Icon: Instagram, link: 'https://www.instagram.com/naeem_jarwar2/' },
-                { Icon: Twitter, link: '#' },
-                { Icon: Linkedin, link: 'https://www.linkedin.com/in/naeem-ullah-jarwar-92252b188/' }
-              ].map((social, index) => (
+                { Icon: Facebook, label: 'Facebook', link: 'https://www.facebook.com/naeem.jarwar.908' },
+                { Icon: Instagram, label: 'Instagram', link: 'https://www.instagram.com/naeem_jarwar2/' },
+                { Icon: Linkedin, label: 'LinkedIn', link: 'https://www.linkedin.com/in/naeem-ullah-jarwar-92252b188/' }
+              ].map((social) => (
                 <a
-                  key={index}
+                  key={social.label}
                   href={social.link}
-                  target={social.link !== '#' ? '_blank' : undefined}
-                  rel={social.link !== '#' ? 'noopener noreferrer' : undefined}
+                  aria-label={social.label}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-dental-blue transition-all duration-300 hover:-translate-y-1"
-                  onClick={(e) => {
-                    if (social.link === '#') {
-                      e.preventDefault();
-                      toast.success('Social media coming soon!');
-                    }
-                  }}
                 >
                   <social.Icon className="w-5 h-5" />
                 </a>
@@ -1121,14 +1037,20 @@ function Footer() {
           <div>
             <h4 className="font-display font-semibold text-lg mb-6">Quick Links</h4>
             <ul className="space-y-3">
-              {['Home', 'About Us', 'Services', 'Testimonials', 'Contact'].map((link) => (
-                <li key={link}>
+              {[
+                { name: 'Home', href: '#home' },
+                { name: 'About Us', href: '#about' },
+                { name: 'Services', href: '#services' },
+                { name: 'Testimonials', href: '#testimonials' },
+                { name: 'Contact', href: '#contact' },
+              ].map((link) => (
+                <li key={link.name}>
                   <a 
-                    href={`#${link.toLowerCase().replace(' ', '-')}`}
+                    href={link.href}
                     className="text-gray-400 hover:text-dental-blue transition-colors duration-300 inline-flex items-center gap-2 group"
                   >
                     <span className="w-0 h-0.5 bg-dental-blue transition-all duration-300 group-hover:w-4" />
-                    {link}
+                    {link.name}
                   </a>
                 </li>
               ))}
@@ -1165,11 +1087,11 @@ function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-dental-blue mt-0.5" />
-                <span className="text-gray-400">+92 3123980694</span>
+                <a href="tel:+923123980694" className="text-gray-400 hover:text-dental-blue transition-colors">+92 3123980694</a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-dental-blue mt-0.5" />
-                <span className="text-gray-400">info@dentalcare.com</span>
+                <a href="mailto:info@dentalcare.com" className="text-gray-400 hover:text-dental-blue transition-colors">info@dentalcare.com</a>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-dental-blue mt-0.5" />
@@ -1192,15 +1114,15 @@ function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-400 text-sm">
-              © 2024 Dr Naeem Dental and Aesthetic Clinic. All rights reserved.
+              © 2026 Dr Naeem Dental and Aesthetic Clinic. All rights reserved.
             </p>
             <div className="flex gap-6 text-sm">
-              <a href="#" className="text-gray-400 hover:text-dental-blue transition-colors" onClick={(e) => { e.preventDefault(); toast.success('Privacy policy coming soon!'); }}>
+              <button type="button" className="text-gray-400 hover:text-dental-blue transition-colors" onClick={() => toast.success('Privacy policy coming soon!')}>
                 Privacy Policy
-              </a>
-              <a href="#" className="text-gray-400 hover:text-dental-blue transition-colors" onClick={(e) => { e.preventDefault(); toast.success('Terms of service coming soon!'); }}>
+              </button>
+              <button type="button" className="text-gray-400 hover:text-dental-blue transition-colors" onClick={() => toast.success('Terms of service coming soon!')}>
                 Terms of Service
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -1212,8 +1134,7 @@ function Footer() {
 // Main App
 function App() {
   return (
-    <div className="min-h-screen bg-white">
-      <Header />
+    <PageShell>
       <main>
         <HeroSection />
         <ServicesSection />
@@ -1223,9 +1144,7 @@ function App() {
         <TestimonialsSection />
         <ContactSection />
       </main>
-      <Footer />
-      <Toaster />
-    </div>
+    </PageShell>
   );
 }
 
